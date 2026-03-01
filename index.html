@@ -25,6 +25,7 @@
         .container {
             width: 90%;
             max-width: 600px;
+            height: 100vh; /* Garante que os elementos absolutos fiquem no meio da tela */
             position: relative;
         }
 
@@ -33,14 +34,18 @@
         }
 
         .text-element {
-            font-size: 1.5rem;
+            font-size: clamp(1rem, 5vw, 1.5rem); /* Ajusta tamanho da fonte fluidamente */
             letter-spacing: 2px;
+            line-height: 1.6;
             opacity: 0;
             transition: opacity 1.5s ease-in-out;
             position: absolute;
             width: 100%;
             top: 50%;
-            transform: translateY(-50%);
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-sizing: border-box;
+            padding: 0 15px; /* Evita que o texto encoste na borda no celular */
         }
 
         .visible {
@@ -53,11 +58,12 @@
         }
 
         .flash-image {
-            font-size: 5rem;
+            font-size: clamp(4rem, 20vw, 7rem); /* Emojis gigantes, mas respeitando o celular */
             position: absolute;
             width: 100%;
             top: 50%;
-            transform: translateY(-50%);
+            left: 50%;
+            transform: translate(-50%, -50%);
             display: none;
             filter: grayscale(100%) contrast(200%);
         }
@@ -66,14 +72,14 @@
             background: transparent;
             color: #fff;
             border: 1px solid #fff;
-            padding: 12px 24px;
+            padding: clamp(10px, 3vw, 12px) clamp(20px, 5vw, 24px); /* Botão responsivo */
             font-family: 'Space Mono', monospace;
-            font-size: 1rem;
+            font-size: clamp(0.8rem, 3vw, 1rem);
             cursor: pointer;
             letter-spacing: 2px;
             text-transform: uppercase;
             transition: all 0.3s ease;
-            margin-top: 40px;
+            margin-top: clamp(20px, 5vw, 40px);
             opacity: 0;
             animation: fadeInBtn 2s forwards;
             animation-delay: 1s;
@@ -88,8 +94,10 @@
         .glitch-text {
             color: #ff3333;
             font-weight: bold;
+            font-size: clamp(1.1rem, 4.5vw, 1.6rem); /* Mantém o título dentro do limite da tela */
             text-shadow: 2px 0 #fff, -2px 0 #000;
             animation: glitch 1s infinite;
+            display: inline-block;
         }
 
         @keyframes fadeInBtn {
@@ -103,10 +111,6 @@
             75% { text-shadow: -2px 0 #fff, 2px 0 #ff3333; }
             100% { text-shadow: 2px 0 #fff, -2px 0 #000; }
         }
-
-        #step-6 {
-            line-height: 2;
-        }
     </style>
 </head>
 <body>
@@ -115,7 +119,7 @@
     <audio id="page-turn" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
 
     <div class="container">
-        <div id="start-screen">
+        <div id="start-screen" class="text-element" style="opacity: 1; top: 50%;">
             <button class="btn" style="opacity: 1; animation: none;" onclick="startEnigma()">[ Iniciar Transmissão ]</button>
         </div>
 
@@ -142,7 +146,7 @@
         </div>
 
         <div id="step-5" class="text-element hidden">
-            <p id="step-6">
+            <p>
                 <span class="glitch-text">DIA 7 — O CHAMADO COMEÇA AGORA.</span><br><br>
                 agora você faz parte da missão.
             </p>
