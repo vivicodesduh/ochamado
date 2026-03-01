@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MISSÃO: DIA 7</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #030303;
+            color: #f0f0f0;
+            font-family: 'Space Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .text-element {
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            position: absolute;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .visible {
+            opacity: 1;
+        }
+
+        .fast-cut {
+            opacity: 1;
+            transition: none;
+        }
+
+        .flash-image {
+            font-size: 5rem;
+            position: absolute;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            display: none;
+            filter: grayscale(100%) contrast(200%);
+        }
+
+        .btn {
+            background: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 12px 24px;
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            cursor: pointer;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            margin-top: 40px;
+            opacity: 0;
+            animation: fadeInBtn 2s forwards;
+            animation-delay: 1s;
+        }
+
+        .btn:hover {
+            background: #fff;
+            color: #000;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .glitch-text {
+            color: #ff3333;
+            font-weight: bold;
+            text-shadow: 2px 0 #fff, -2px 0 #000;
+            animation: glitch 1s infinite;
+        }
+
+        @keyframes fadeInBtn {
+            to { opacity: 1; }
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 2px 0 #fff, -2px 0 #000; }
+            25% { text-shadow: -2px 0 #fff, 2px 0 #000; }
+            50% { text-shadow: 2px 0 #ff3333, -2px 0 #000; }
+            75% { text-shadow: -2px 0 #fff, 2px 0 #ff3333; }
+            100% { text-shadow: 2px 0 #fff, -2px 0 #000; }
+        }
+
+        #step-6 {
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-audio" src="https://assets.mixkit.co/active_storage/sfx/212/212-preview.mp3" loop></audio>
+    <audio id="page-turn" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"></audio>
+
+    <div class="container">
+        <div id="start-screen">
+            <button class="btn" style="opacity: 1; animation: none;" onclick="startEnigma()">[ Iniciar Transmissão ]</button>
+        </div>
+
+        <div id="step-1" class="text-element hidden">
+            <p>Toda geração recebe um legado.</p>
+        </div>
+
+        <div id="step-2" class="text-element hidden">
+            <p>Mas poucos percebem.</p>
+        </div>
+
+        <div id="flash-1" class="flash-image">🥸</div>
+        <div id="flash-2" class="flash-image">🕶️</div>
+        <div id="flash-3" class="flash-image" style="filter: none;">❤️‍🔥</div>
+
+        <div id="step-3" class="text-element hidden">
+            <p>Três sinais.<br><br>Três sábados.<br><br>Um desafio.</p>
+            <button class="btn" onclick="nextStep(4)">Prosseguir</button>
+        </div>
+
+        <div id="step-4" class="text-element hidden">
+            <p>Você reconheceria um verdadeiro guia?</p>
+            <button class="btn" onclick="nextStep(5)">Prosseguir</button>
+        </div>
+
+        <div id="step-5" class="text-element hidden">
+            <p id="step-6">
+                <span class="glitch-text">DIA 7 — O CHAMADO COMEÇA AGORA.</span><br><br>
+                agora você faz parte da missão.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const bgAudio = document.getElementById('bg-audio');
+        const pageTurnAudio = document.getElementById('page-turn');
+
+        function startEnigma() {
+            document.getElementById('start-screen').classList.add('hidden');
+            
+            bgAudio.volume = 0.3;
+            bgAudio.play();
+            
+            runSequence();
+        }
+
+        function runSequence() {
+            const step1 = document.getElementById('step-1');
+            const step2 = document.getElementById('step-2');
+            const step3 = document.getElementById('step-3');
+
+            step1.classList.remove('hidden');
+            setTimeout(() => { step1.classList.add('visible'); pageTurnAudio.play(); }, 500);
+
+            setTimeout(() => {
+                step1.classList.remove('visible');
+                step1.classList.add('hidden');
+                
+                step2.classList.remove('hidden');
+                step2.classList.add('fast-cut'); 
+            }, 4500);
+
+            setTimeout(() => {
+                step2.classList.add('hidden');
+                playSubliminalFlashes(() => {
+                    step3.classList.remove('hidden');
+                    setTimeout(() => step3.classList.add('visible'), 100);
+                });
+            }, 7500);
+        }
+
+        function playSubliminalFlashes(callback) {
+            const f1 = document.getElementById('flash-1');
+            const f2 = document.getElementById('flash-2');
+            const f3 = document.getElementById('flash-3');
+
+            setTimeout(() => { f1.style.display = 'block'; }, 0);
+            setTimeout(() => { f1.style.display = 'none'; f2.style.display = 'block'; }, 150);
+            setTimeout(() => { f2.style.display = 'none'; f3.style.display = 'block'; }, 300);
+            setTimeout(() => { f3.style.display = 'none'; callback(); }, 450); 
+        }
+
+        function nextStep(stepNumber) {
+            pageTurnAudio.play();
+            document.querySelectorAll('.text-element').forEach(el => {
+                el.classList.remove('visible');
+                setTimeout(() => el.classList.add('hidden'), 500);
+            });
+
+            setTimeout(() => {
+                const nextEl = document.getElementById(`step-${stepNumber}`);
+                nextEl.classList.remove('hidden');
+                setTimeout(() => nextEl.classList.add('visible'), 50);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
